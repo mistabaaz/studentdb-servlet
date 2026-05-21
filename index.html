@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title> Student Database Management </title>
+	</head>
+	
+	<body>
+		<h1> Submit/Update Student Data </h1>
+
+		<form action="handler/updata" method="post">
+			<label for="sno"> Sr. No </label>
+			<input type="number", id="sno", name="sno"><br>
+			<label for="course"> Course </label>
+
+			<input list="courses", id="course", name="course" required>
+			<datalist id="courses"">
+				<option value="CSE">
+				<option value="ECE">
+				<option value="ECO">
+				<option value="AIML">
+			</datalist><br>
+
+			<label for="name"> Name of Candidate </label>
+			<input type="text", id="name", name="name" required><br>
+			<label for="rno"> Roll No. </label>
+			<input type="number", id="rno", name="rno" required><br>
+
+			<label for="sem"> Semester </label>
+			<input list="sems", id="sem", name="sem" required>
+			<datalist id="sems">
+				<option value="1">
+				<option value="2">
+				<option value="3">
+				<option value="4">
+			</datalist><br>
+
+			<label for="gen"> Gender </label>
+			<input type="radio", id="male", name="gen", value="Male">
+			<label for="male"> Male </label>
+			<input type="radio", id="female", name="gen", value="Female">
+			<label for="female"> Female </label><br>
+			<input type="submit">
+		</form>
+
+		<h1> Database Handler </h1>
+		
+		<form action="handler/cmd" method="get">
+			<label for="action"> Select Query </label>
+			<select id="action", name="action">
+				<option value="view">View</option>
+				<option value="delete">Delete</option>
+			</select><br>
+			<label for="rno2"> Roll No. </label>
+			<input type="number", id="rno2", name="rno2"><br>
+			<input type="submit">
+		</form>
+
+	</body>
+</head>
