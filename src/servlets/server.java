@@ -1,3 +1,5 @@
+package servlets;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 
@@ -269,13 +271,11 @@ public class server extends HttpServlet{
 
 
 	Connection dbConnection() throws SQLException, ClassNotFoundException {
-		String dbDriver = "org.mariadb.jdbc.Driver";
-		String dbUrl = "jdbc:mariadb://localhost:3306/dbstudent";
-		String user = "newuser";
-		String password = "user123";
+		String dbDriver = "org.sqlite.JDBC";
+		String dbUrl = "jdbc:sqlite:dbstudent.db";
 
 		Class.forName(dbDriver);
-		Connection conn = DriverManager.getConnection(dbUrl, user, password);
+		Connection conn = DriverManager.getConnection(dbUrl);
 		
 		Statement stmt = conn.createStatement();
 		String create_table = "CREATE TABLE IF NOT EXISTS students(" +
@@ -286,7 +286,7 @@ public class server extends HttpServlet{
 					"sem VARCHAR(10) NOT NULL," +
 					"gen VARCHAR(6)" +
 				      ");";
-		stmt.executeQuery(create_table);
+		stmt.executeUpdate(create_table);
 		stmt.close();
 		return conn;
 	}
